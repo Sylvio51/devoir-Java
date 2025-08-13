@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Tâches</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        a { text-decoration: none; color: #0b5; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+    </style>
+    <link rel="icon" href="data:,"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+</head>
+<body>
+<h1>Liste des tâches</h1>
+<p><a href="/users">Voir les utilisateurs</a></p>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titre</th>
+            <th>Terminé</th>
+            <th>Utilisateur</th>
+        </tr>
+    </thead>
+    <tbody>
+    <tr th:each="t : ${tasks}">
+        <td><a th:href="@{'/tasks/' + ${t.id}}" th:text="${t.id}">1</a></td>
+        <td th:text="${t.title}">Titre</td>
+        <td th:text="${t.done} ? 'Oui' : 'Non'">Non</td>
+        <td>
+            <span th:text="${t.user != null ? t.user.name : '—'}">—</span>
+        </td>
+    </tr>
+    </tbody>
+    </table>
+</body>
+</html>
+
+

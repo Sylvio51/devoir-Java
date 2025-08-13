@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Détail tâche</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        a { text-decoration: none; color: #0b5; }
+        dt { font-weight: bold; }
+    </style>
+    <link rel="icon" href="data:,"/>
+</head>
+<body>
+<h1>Tâche #<span th:text="${task.id}">id</span></h1>
+<p><a href="/tasks">Retour à la liste</a></p>
+<dl>
+    <dt>Titre</dt>
+    <dd th:text="${task.title}">Titre</dd>
+    <dt>Terminé</dt>
+    <dd th:text="${task.done} ? 'Oui' : 'Non'">Non</dd>
+    <dt>Utilisateur</dt>
+    <dd>
+        <a th:if="${task.user != null}"
+           th:href="@{'/users/' + ${task.user.id}}"
+           th:text="${task.user.name}">Utilisateur</a>
+        <span th:if="${task.user == null}">—</span>
+    </dd>
+ </dl>
+</body>
+</html>
+
+
